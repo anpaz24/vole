@@ -1,71 +1,20 @@
 [gd_scene format=3 uid="uid://polaxjpy6sbw"]
 
 [ext_resource type="Script" uid="uid://bn26ulj3fv1ew" path="res://scripts/control.gd" id="1_1m5vm"]
+[ext_resource type="Theme" uid="uid://ccdv7uaee0a6q" path="res://themes/main_theme.tres" id="1_6a28r"]
 [ext_resource type="PackedScene" uid="uid://ba8x5wg6xfkj" path="res://scenes/table.tscn" id="1_6b000"]
 [ext_resource type="Script" uid="uid://b3egckyxqw8u5" path="res://scripts/vole.gd" id="1_q8wen"]
 [ext_resource type="Script" uid="uid://b165gv57vee2e" path="res://scripts/main_memory.gd" id="3_cdylg"]
+[ext_resource type="Script" uid="uid://ihnjh5sobu3p" path="res://scripts/fullscreen_button.gd" id="3_s3k3d"]
 [ext_resource type="Script" uid="uid://ns23b2bjfpxy" path="res://scenes/tab_container.gd" id="4_6a28r"]
 [ext_resource type="Script" uid="uid://dtg45s0p0f366" path="res://scripts/gen_registers.gd" id="4_g5gdw"]
 [ext_resource type="Script" uid="uid://bhpec1xr6pu2r" path="res://scripts/sys_registers.gd" id="5_1m5vm"]
 [ext_resource type="Script" uid="uid://de5hkvukydi6s" path="res://scripts/assembler.gd" id="6_dfq0k"]
 [ext_resource type="Script" uid="uid://3eocryc72ecc" path="res://scripts/scroll.gd" id="8_v4tv4"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dfq0k"]
-content_margin_top = 4.0
-content_margin_bottom = 6.0
-bg_color = Color(0.012617188, 0.012617188, 0.012617188, 0.6)
-border_width_bottom = 2
-border_color = Color(0.012920001, 0.012920001, 0.012920001, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-expand_margin_top = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yh8jn"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 6.0
-bg_color = Color(0.011764706, 0.011764706, 0.011764706, 0.6)
-border_width_bottom = 2
-border_color = Color(0.012920001, 0.012920001, 0.012920001, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-expand_margin_top = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7o4r3"]
-content_margin_top = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.012617188, 0.012617188, 0.012617188, 0.6)
-border_color = Color(0.012920001, 0.012920001, 0.012920001, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wpecy"]
-bg_color = Color(0.08770307, 0.3632562, 0.3380466, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="Theme" id="Theme_ujojh"]
-Button/styles/hover = SubResource("StyleBoxFlat_dfq0k")
-Button/styles/normal = SubResource("StyleBoxFlat_yh8jn")
-Button/styles/pressed = SubResource("StyleBoxFlat_7o4r3")
-TabContainer/styles/panel = SubResource("StyleBoxFlat_wpecy")
-
 [sub_resource type="Gradient" id="Gradient_6a28r"]
-offsets = PackedFloat32Array(0, 0.36597937, 1)
-colors = PackedColorArray(0.40069774, 0.40069774, 0.40069768, 1, 0.2520276, 0.25202766, 0.25202754, 1, 0.3204912, 0.32049143, 0.32049137, 1)
+offsets = PackedFloat32Array(0, 0.06746032, 0.9404762, 1)
+colors = PackedColorArray(0.11735479, 0.11735483, 0.11735471, 1, 0.15127608, 0.15127608, 0.15127605, 1, 0.15127608, 0.15127608, 0.15127605, 1, 0.11735479, 0.11735483, 0.11735471, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_5khsb"]
 gradient = SubResource("Gradient_6a28r")
@@ -77,7 +26,7 @@ content_margin_left = 22.0
 content_margin_top = 4.0
 content_margin_right = 22.0
 content_margin_bottom = 32.0
-bg_color = Color(0.29056874, 0.5147635, 0.43639895, 1)
+bg_color = Color(0.05882353, 0.42745098, 0.6392157, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -93,7 +42,7 @@ shadow_size = 4
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_a0cl0"]
 gradient = SubResource("Gradient_fu2r2")
-fill_to = Vector2(0, 0.12068965)
+fill_to = Vector2(0, 0.122)
 repeat = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6a28r"]
@@ -101,7 +50,7 @@ content_margin_left = 5.0
 content_margin_top = 5.0
 content_margin_right = 5.0
 content_margin_bottom = 5.0
-bg_color = Color(0, 0.33333334, 0.3019608, 1)
+bg_color = Color(0, 0, 0, 0.5019608)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -120,11 +69,12 @@ corner_radius_bottom_left = 4
 expand_margin_top = 2.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3k3d"]
-bg_color = Color(0.09746797, 0.09746795, 0.09746795, 1)
+bg_color = Color(0.04303915, 0.043039158, 0.04303913, 1)
 expand_margin_left = 10.0
 expand_margin_top = 10.0
 expand_margin_right = 10.0
 expand_margin_bottom = 10.0
+shadow_size = 4
 
 [node name="VOLE" type="HSplitContainer" unique_id=1448860849]
 anchors_preset = 15
@@ -132,7 +82,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_ujojh")
+theme = ExtResource("1_6a28r")
 theme_override_constants/separation = 0
 touch_dragger_enabled = true
 drag_area_offset = -14
@@ -142,15 +92,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 2
 script = ExtResource("1_1m5vm")
-
-[node name="TextureRect" type="TextureRect" parent="MachineControl" unique_id=990989706]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = SubResource("GradientTexture2D_5khsb")
 
 [node name="TutorialOverlay" type="ColorRect" parent="MachineControl" unique_id=289001839]
 visible = false
@@ -162,6 +103,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.5137255)
+
+[node name="TextureRect" type="TextureRect" parent="MachineControl" unique_id=990989706]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_5khsb")
+
+[node name="FullscreenButton" type="Button" parent="MachineControl" unique_id=1480919883]
+layout_mode = 1
+offset_left = 6.0
+offset_top = 8.0
+offset_right = 110.0
+offset_bottom = 60.0
+text = "Toggle 
+Fullscreen"
+script = ExtResource("3_s3k3d")
 
 [node name="Machine" type="HBoxContainer" parent="MachineControl" unique_id=642678414]
 layout_mode = 1
@@ -202,11 +162,14 @@ text = "Main memory"
 [node name="TabContainer" type="TabContainer" parent="MachineControl/Machine/MemoryContainer" unique_id=1245331623]
 layout_mode = 2
 current_tab = 0
+tab_0/title = "Cells"
+tab_1/title = "Assembler"
 script = ExtResource("4_6a28r")
 
 [node name="MainMemoryTab" type="VBoxContainer" parent="MachineControl/Machine/MemoryContainer/TabContainer" unique_id=1608552199]
 layout_mode = 2
 metadata/_tab_index = 0
+metadata/_tab_name = "Cells"
 
 [node name="MainMemory" parent="MachineControl/Machine/MemoryContainer/TabContainer/MainMemoryTab" unique_id=854064319 instance=ExtResource("1_6b000")]
 unique_name_in_owner = true
@@ -222,6 +185,7 @@ visible = false
 layout_mode = 2
 script = ExtResource("6_dfq0k")
 metadata/_tab_index = 1
+metadata/_tab_name = "Assembler"
 
 [node name="CodeEdit" type="CodeEdit" parent="MachineControl/Machine/MemoryContainer/TabContainer/AssemblerTab" unique_id=702366441]
 layout_mode = 2
@@ -455,9 +419,9 @@ script = ExtResource("8_v4tv4")
 
 [node name="Label" type="Label" parent="MachineControl/Scroll" unique_id=1903275620]
 layout_mode = 1
-offset_top = -25.0
+offset_top = -24.0
 offset_right = 96.0
-offset_bottom = -4.0
+offset_bottom = -3.0
 text = "VOLEdu"
 
 [node name="InstructionsControl" type="Control" parent="." unique_id=2068162007]

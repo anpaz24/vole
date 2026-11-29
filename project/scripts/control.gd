@@ -18,3 +18,7 @@ func _on_resized() -> void:
 		for content_node in content_nodes:
 			content_node.pivot_offset = content_node.size / 2.0
 			content_node.scale = Vector2(scale_factor, scale_factor)
+
+
+func _on_fullscreen_button_pressed() -> void:
+	pass # Replace with function body.
