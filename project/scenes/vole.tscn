@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://bhpec1xr6pu2r" path="res://scripts/sys_registers.gd" id="5_1m5vm"]
 [ext_resource type="Script" uid="uid://de5hkvukydi6s" path="res://scripts/assembler.gd" id="6_dfq0k"]
 [ext_resource type="Script" uid="uid://3eocryc72ecc" path="res://scripts/scroll.gd" id="8_v4tv4"]
+[ext_resource type="Script" uid="uid://bthrssjokrf6v" path="res://scenes/tutorial.gd" id="11_s3k3d"]
+[ext_resource type="Texture2D" uid="uid://drpq4h7omcb05" path="res://assets/Eduardo.png" id="12_yh8jn"]
 
 [sub_resource type="Gradient" id="Gradient_fu2r2"]
 
@@ -17,6 +19,22 @@
 gradient = SubResource("Gradient_fu2r2")
 fill_to = Vector2(0, 0.125)
 repeat = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6a28r"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.5580813, 0.77600527, 0.6874736, 0.5019608)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s3k3d"]
 bg_color = Color(0, 0, 0, 1)
@@ -38,17 +56,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 focus_mode = 2
 script = ExtResource("1_1m5vm")
-
-[node name="TutorialOverlay" type="ColorRect" parent="MachineControl" unique_id=289001839]
-visible = false
-z_index = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.5137255)
 
 [node name="Machine" type="HBoxContainer" parent="MachineControl" unique_id=642678414]
 layout_mode = 1
@@ -309,6 +316,92 @@ offset_top = -31.0
 offset_right = 96.0
 offset_bottom = -10.0
 text = "VOLEdu"
+
+[node name="TutorialOverlay" type="ColorRect" parent="MachineControl" unique_id=289001839]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5137255)
+script = ExtResource("11_s3k3d")
+
+[node name="HighlightFrame" type="Panel" parent="MachineControl/TutorialOverlay" unique_id=2057065589]
+z_index = 2
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6a28r")
+
+[node name="TutorialBubble" type="PanelContainer" parent="MachineControl/TutorialOverlay" unique_id=136894729]
+z_index = 9
+layout_mode = 1
+offset_right = 320.0
+offset_bottom = 140.0
+theme_override_styles/panel = ExtResource("2_g5gdw")
+
+[node name="Content" type="VBoxContainer" parent="MachineControl/TutorialOverlay/TutorialBubble" unique_id=2011838713]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleLabel" type="Label" parent="MachineControl/TutorialOverlay/TutorialBubble/Content" unique_id=1094757997]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+
+[node name="BodyLabel" type="Label" parent="MachineControl/TutorialOverlay/TutorialBubble/Content" unique_id=1558564350]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 3
+
+[node name="NavRow" type="HBoxContainer" parent="MachineControl/TutorialOverlay/TutorialBubble/Content" unique_id=1810773777]
+layout_mode = 2
+
+[node name="StepLabel" type="Label" parent="MachineControl/TutorialOverlay/TutorialBubble/Content/NavRow" unique_id=1677157268]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+text = "\"1 / 9\""
+
+[node name="BackButton" type="Button" parent="MachineControl/TutorialOverlay/TutorialBubble/Content/NavRow" unique_id=1152268081]
+layout_mode = 2
+text = "Back"
+
+[node name="NextButton" type="Button" parent="MachineControl/TutorialOverlay/TutorialBubble/Content/NavRow" unique_id=2059481816]
+layout_mode = 2
+text = "Next"
+
+[node name="SkipButton" type="Button" parent="MachineControl/TutorialOverlay/TutorialBubble/Content/NavRow" unique_id=689647105]
+layout_mode = 2
+text = "Close"
+
+[node name="TutorialButton" type="Button" parent="MachineControl" unique_id=105193540]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 28.0
+offset_right = 68.0
+offset_bottom = 66.0
+pivot_offset_ratio = Vector2(25, 25)
+theme_override_colors/font_color = Color(0.8745098, 0.8745098, 0, 1)
+theme_override_colors/icon_hover_color = Color(0.45291173, 0.4528501, 4.813075e-07, 1)
+theme_override_font_sizes/font_size = 20
+text = "?
+"
+
+[node name="EduardoPeek" type="TextureRect" parent="MachineControl/TutorialButton" unique_id=2134202422]
+show_behind_parent = true
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0
+offset_right = 36.0
+offset_bottom = 46.0
+mouse_filter = 2
+texture = ExtResource("12_yh8jn")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="InstructionsControl" type="Control" parent="." unique_id=2068162007]
 layout_mode = 2
